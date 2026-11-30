@@ -104,9 +104,10 @@ hr {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--global-text-color-light);
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
     text-transform: capitalize;
+    white-space: nowrap;
 
     &:hover {
       color: var(--global-text-color);

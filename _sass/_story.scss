@@ -1,0 +1,219 @@
+/*******************************************************************************
+ * Literary typography for short stories (e.g. Silicon Carcinoma).
+ * Scoped to .story so it does not disturb the rest of the site.
+ ******************************************************************************/
+
+.story {
+  max-width: 34em;
+  margin: 0 auto 2.5rem;
+  color: var(--global-text-color);
+}
+
+.story-header {
+  text-align: center;
+  margin: 0.5rem 0 1.85rem;
+}
+
+.story-title {
+  font-family: $font-serif;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-size: 2.55rem;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-transform: none;
+  margin: 0 0 0.7rem;
+  color: var(--global-text-color);
+}
+
+.story-subtitle {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--global-text-color-light);
+  margin: 0;
+}
+
+.story-meta {
+  font-family: $font-sans;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--global-text-color-light);
+  margin: 1.15rem 0 0;
+}
+
+.story-body {
+  font-family: $font-serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-wrap: pretty;
+}
+
+.story-epigraph {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  line-height: 1.7;
+  text-indent: 0 !important;
+  margin: 0 0 2.6rem !important;
+  color: var(--global-text-color);
+}
+
+.story-body p {
+  margin: 0;
+  text-indent: 1.3em;
+}
+
+.story-body .story-epigraph + p,
+.story-body .story-break + p,
+.story-body .story-benchmark + p,
+.story-coda p {
+  text-indent: 0;
+}
+
+.story-benchmark {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  margin: 1.85rem 0;
+  padding: 1.05rem 1.2rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 2px solid var(--global-text-color-light);
+  color: var(--global-text-color);
+  white-space: pre-wrap;
+  tab-size: 2;
+  overflow-x: auto;
+  border-radius: 0;
+}
+
+.story-break {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  margin: 2.85rem 0;
+  border: 0;
+  background: none;
+}
+
+.story-break span {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--global-text-color);
+  opacity: 0.42;
+}
+
+.story-coda {
+  margin: 2.85rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.story-coda p {
+  margin: 0 0 1.05em;
+  text-indent: 0;
+  line-height: 1.7;
+}
+
+.story-coda p:last-child {
+  margin-bottom: 0;
+}
+
+.story-end {
+  margin-top: 3.25rem;
+}
+
+.story-author {
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.story-author-label {
+  font-family: $font-sans;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin: 0 0 0.7rem;
+}
+
+.story-author-bio {
+  font-family: $font-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+  text-indent: 0;
+  color: var(--global-text-color);
+}
+
+.story-note {
+  font-family: $font-serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--global-text-color-light);
+  text-align: center;
+  margin: 2rem 0 0;
+}
+
+.story-note cite {
+  font-style: normal;
+}
+
+@media (max-width: 576px) {
+  .story {
+    max-width: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .story-header {
+    margin: 0.15rem 0 1.6rem;
+  }
+
+  .story-title {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .story-subtitle {
+    font-size: 1.08rem;
+  }
+
+  .story-body {
+    font-size: 1.0625rem;
+    line-height: 1.73;
+  }
+
+  .story-benchmark {
+    font-size: 0.72rem;
+    padding: 0.9rem 0.95rem;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .story-body p {
+    text-indent: 1.15em;
+  }
+
+  .story-epigraph,
+  .story-body .story-epigraph + p,
+  .story-body .story-break + p,
+  .story-body .story-benchmark + p,
+  .story-coda p {
+    text-indent: 0;
+  }
+}

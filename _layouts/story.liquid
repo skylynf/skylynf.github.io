@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<article class="story">
+  <header class="story-header">
+    <h1 class="story-title">{{ page.title }}</h1>
+    <p class="story-subtitle">A short story</p>
+    {% assign story_words = content | strip_html | number_of_words %}
+    {% assign reading_time = story_words | divided_by: 220.0 | ceil %}
+    {% if reading_time < 1 %}
+      {% assign reading_time = 1 %}
+    {% endif %}
+    <p class="story-meta">{{ reading_time }} min read</p>
+  </header>
+
+  <div class="story-body">
+    {{ content }}
+  </div>
+
+  <footer class="story-end">
+    {% if page.author_bio %}
+      <div class="story-author">
+        <p class="story-author-label">About the author</p>
+        <p class="story-author-bio">{{ page.author_bio }}</p>
+      </div>
+    {% endif %}
+    {% if page.publication_note %}
+      <p class="story-note">
+        Originally written for <cite>Nature Futures</cite>; it was declined, so it lives here.
+      </p>
+    {% endif %}
+  </footer>
+</article>
