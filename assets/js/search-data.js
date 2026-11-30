@@ -16,13 +16,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-research-map",
-          title: "research map",
-          description: "How the papers connect.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/research-map/";
-          },
         },{id: "nav-projects",
           title: "projects",
           description: "Selected project pages.",
@@ -36,6 +29,13 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/service/";
+          },
+        },{id: "nav-fiction",
+          title: "fiction",
+          description: "Short fiction.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/fiction/";
           },
         },{id: "news-our-paper-biteeeg-was-accepted-by-bibm-2025",
           title: 'Our paper BiteEEG was accepted by BIBM 2025.',
@@ -75,6 +75,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-i-am-serving-as-a-reviewer-for-frontiers-in-digital-health",
           title: 'I am serving as a reviewer for Frontiers in Digital Health.',
+          description: "",
+          section: "News",},{id: "news-i-posted-a-short-story-silicon-carcinoma",
+          title: 'I posted a short story, Silicon Carcinoma.',
           description: "",
           section: "News",},{id: "projects-actus",
           title: 'ACTUS',
