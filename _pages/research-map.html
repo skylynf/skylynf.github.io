@@ -1,0 +1,22 @@
+---
+layout: none
+permalink: /research-map/
+title: research map
+nav: false
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url={{ '/publications/' | relative_url }}">
+    <link rel="canonical" href="{{ '/publications/' | absolute_url }}">
+    <title>Redirecting to publications</title>
+    <script>
+      location.replace({{ '/publications/' | relative_url | jsonify }});
+    </script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+  </body>
+</html>

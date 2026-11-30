@@ -645,3 +645,22 @@
     transition: none;
   }
 }
+
+
+/* Section heading when the map sits on the publications page */
+.rmap-page-section {
+  margin-bottom: 0.25rem;
+
+  h2.bibliography {
+    font-family: $font-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    text-align: left;
+    border-top: none;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0 0 0.45rem 0;
+    margin-top: 0.15rem;
+    margin-bottom: 0.85rem;
+  }
+}
