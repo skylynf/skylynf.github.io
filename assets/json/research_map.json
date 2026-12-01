@@ -4,7 +4,8 @@
     "years": [
       2024,
       2025,
-      2026
+      2026,
+      2027
     ],
     "timeline": "month",
     "notes": "Paper–paper edges with strength >= 2 are shown by default. Tooltips use the English shared points."
@@ -404,6 +405,30 @@
       "areas": [
         "area-medai"
       ]
+    },
+    {
+      "id": "li2027meddox",
+      "short": "MedDoX",
+      "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
+      "year": 2027,
+      "month": 2,
+      "venue": "AAAI '27",
+      "pubtype": "published",
+      "impact_factor": null,
+      "badge": "Accepted, AR 13.2%",
+      "preview": null,
+      "links": {
+        "paper": "https://openreview.net/forum?id=lQr5FxCMov",
+        "code": null,
+        "project": null
+      },
+      "summary": "A multi-agent system that learns from experience for document-grounded clinical reasoning.",
+      "keywords": [
+        "kw-agents"
+      ],
+      "areas": [
+        "area-agentic"
+      ]
     }
   ],
   "edges": {
@@ -535,6 +560,10 @@
       {
         "source": "yang2026echope",
         "target": "kw-replearn"
+      },
+      {
+        "source": "li2027meddox",
+        "target": "kw-agents"
       }
     ],
     "keyword_area": [
@@ -651,6 +680,10 @@
       {
         "source": "yang2026echope",
         "target": "area-medai"
+      },
+      {
+        "source": "li2027meddox",
+        "target": "area-agentic"
       }
     ],
     "paper_paper": [
@@ -1123,6 +1156,95 @@
         "strength": 1,
         "shared": [
           "A shared medical-application setting only: teaching students to verify generative AI versus detecting PE-related right-heart strain in emergency ultrasound."
+        ]
+      },
+      {
+        "source": "yang2024tensorized",
+        "target": "li2027meddox",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: combinatorial optimization versus multi-agent document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "hong2025biteeeg",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared medical-application setting only: robust EEG classification versus document-grounded clinical reasoning. Methods and modalities differ."
+        ]
+      },
+      {
+        "source": "yang2026gaussmedact",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared medical-application setting only: medical action evaluation versus document-grounded clinical reasoning. Methods and tasks differ."
+        ]
+      },
+      {
+        "source": "yang2025disrupting",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "Both use learned models in a biomedical setting, but one predicts molecular binding and the other is document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "qu2026h7virus",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared health setting only: influenza epidemiology and surveillance versus document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2026evaluating",
+        "target": "li2027meddox",
+        "strength": 2,
+        "shared": [
+          "Both are multi-agent systems in a clinical setting: document-grounded clinical reasoning versus a scaffolding multi-agent standardized patient for interview training.",
+          "Both center agents that work with clinical language, but the tasks differ (reasoning over documents versus training interview process quality)."
+        ]
+      },
+      {
+        "source": "li2026actus",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared use of learned systems that act or reason, but one is robotic visual planning under uncertainty and the other is document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2026isthmus",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared medical-application setting only: MRI reconstruction and generative calibration versus document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yu2026d2mamba",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared medical-AI application setting only: retinal lesion segmentation versus document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2026hallucination",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "Both involve generative AI in a clinical or medical setting, but one is document-grounded clinical reasoning and the other trains medical students to audit AI hallucinations."
+        ]
+      },
+      {
+        "source": "yang2026echope",
+        "target": "li2027meddox",
+        "strength": 1,
+        "shared": [
+          "A shared medical-application setting only: echocardiographic detection of PE-related right-heart strain versus document-grounded clinical reasoning."
         ]
       }
     ]
