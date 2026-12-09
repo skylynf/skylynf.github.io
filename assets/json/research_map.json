@@ -416,13 +416,13 @@
       "pubtype": "published",
       "impact_factor": null,
       "badge": "Accepted, AR 13.2%",
-      "preview": null,
+      "preview": "/assets/img/publication_preview/meddox.png",
       "links": {
         "paper": "https://openreview.net/forum?id=lQr5FxCMov",
         "code": null,
         "project": null
       },
-      "summary": "A multi-agent system that learns from experience for document-grounded clinical reasoning.",
+      "summary": "A multi-agent framework that turns medical documents into an expandable repository of evidence-grounded reasoning experience, reusable as in-context exemplars.",
       "keywords": [
         "kw-agents"
       ],
