@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /service/
-title: academic service
+title: service
 description: Academic service and peer-review contributions.
 nav: true
 nav_order: 5

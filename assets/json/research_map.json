@@ -429,6 +429,31 @@
       "areas": [
         "area-agentic"
       ]
+    },
+    {
+      "id": "yang2026trim",
+      "short": "TRIM",
+      "title": "Trimming Antigen Space for T Cell Receptors through Conditional Peptide Generation",
+      "year": 2026,
+      "month": 12,
+      "venue": null,
+      "pubtype": "preprint",
+      "impact_factor": null,
+      "badge": null,
+      "preview": "/assets/img/publication_preview/trim.png",
+      "links": {
+        "paper": "https://www.biorxiv.org/content/10.64898/2026.12.07.771801v1",
+        "code": null,
+        "project": null
+      },
+      "summary": "A TCR-conditioned generative model that proposes candidate peptide ligands de novo, with cellular validation of generated NY-ESO-1 agonists.",
+      "keywords": [
+        "kw-immuno",
+        "kw-generative"
+      ],
+      "areas": [
+        "area-bioinfo"
+      ]
     }
   ],
   "edges": {
@@ -564,6 +589,14 @@
       {
         "source": "li2027meddox",
         "target": "kw-agents"
+      },
+      {
+        "source": "yang2026trim",
+        "target": "kw-immuno"
+      },
+      {
+        "source": "yang2026trim",
+        "target": "kw-generative"
       }
     ],
     "keyword_area": [
@@ -684,6 +717,10 @@
       {
         "source": "li2027meddox",
         "target": "area-agentic"
+      },
+      {
+        "source": "yang2026trim",
+        "target": "area-bioinfo"
       }
     ],
     "paper_paper": [
@@ -1245,6 +1282,104 @@
         "strength": 1,
         "shared": [
           "A shared medical-application setting only: echocardiographic detection of PE-related right-heart strain versus document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2024tensorized",
+        "target": "yang2026trim",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: GPU ant-colony optimization for TSP versus TCR-conditioned peptide generation for antigen discovery."
+        ]
+      },
+      {
+        "source": "hong2025biteeeg",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both learn representations on biomedical data, but the modality and task differ sharply (cross-paradigm EEG classification versus TCR-conditioned peptide generation)."
+        ]
+      },
+      {
+        "source": "yang2026gaussmedact",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both are biomedical machine-learning systems with task-specific model design, but the tasks are far apart: medical action evaluation versus antigen discovery with TCR-conditioned generation."
+        ]
+      },
+      {
+        "source": "yang2025disrupting",
+        "target": "yang2026trim",
+        "strength": 3,
+        "shared": [
+          "Both study TCR–peptide specificity from sequence and come from the same TCR research line: TCRoss predicts TCR–peptide binding discriminatively, while TRIM generates candidate peptide ligands conditioned on a TCR.",
+          "Both confront dataset bias and shortcut learning in TCR data (explicit-encoding bias versus artificial negatives and predefined candidate lists) and use wet-lab cellular validation.",
+          "Both target antigen discovery for immunology, with TRIM moving from scoring predefined candidates to proposing ligands de novo."
+        ]
+      },
+      {
+        "source": "qu2026h7virus",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both sit in computational biology around immune recognition and host–pathogen biology (TCR-conditioned antigen discovery versus host-mediated spread of influenza), but the method families differ (generative sequence models versus phylodynamics)."
+        ]
+      },
+      {
+        "source": "yang2026evaluating",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both use large pretrained sequence models in a biomedical setting (a protein language model backbone versus multi-agent LLMs), but one generates peptide ligands and the other trains clinical interviews."
+        ]
+      },
+      {
+        "source": "li2026actus",
+        "target": "yang2026trim",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-conditioned peptide generation versus action uncertainty in a frozen world model."
+        ]
+      },
+      {
+        "source": "yang2026isthmus",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both are generative modeling papers, but one generates peptide ligands conditioned on a T-cell receptor and the other restores uncertainty and stability in one-step flow maps for imaging."
+        ]
+      },
+      {
+        "source": "yu2026d2mamba",
+        "target": "yang2026trim",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-conditioned peptide generation versus retinal lesion segmentation."
+        ]
+      },
+      {
+        "source": "yang2026hallucination",
+        "target": "yang2026trim",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-conditioned peptide generation versus hallucination-aware learning in medical education."
+        ]
+      },
+      {
+        "source": "yang2026echope",
+        "target": "yang2026trim",
+        "strength": 1,
+        "shared": [
+          "Both are biomedical machine-learning systems that adapt pretrained representations (a pretrained protein language model versus an echocardiographic foundation model), but the modality and task differ sharply."
+        ]
+      },
+      {
+        "source": "li2027meddox",
+        "target": "yang2026trim",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-conditioned peptide generation for antigen discovery versus multi-agent document-grounded clinical reasoning."
         ]
       }
     ]
