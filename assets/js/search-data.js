@@ -23,8 +23,8 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "nav-academic-service",
-          title: "academic service",
+        },{id: "nav-service",
+          title: "service",
           description: "Academic service and peer-review contributions.",
           section: "Navigation",
           handler: () => {
@@ -81,6 +81,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-our-paper-meddox-on-multi-agent-experience-learning-for-document-grounded-clinical-reasoning-was-accepted-by-aaai-2027-acceptance-rate-13-2",
           title: 'Our paper MedDoX, on multi-agent experience learning for document-grounded clinical reasoning, was accepted...',
+          description: "",
+          section: "News",},{id: "news-our-preprint-trim-on-tcr-conditioned-peptide-generation-for-antigen-discovery-is-now-available-on-biorxiv",
+          title: 'Our preprint TRIM, on TCR-conditioned peptide generation for antigen discovery, is now available...',
           description: "",
           section: "News",},{id: "projects-actus",
           title: 'ACTUS',
