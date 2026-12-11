@@ -51,6 +51,7 @@
   let playing = false;
   let playTimer = null;
   let particles = [];
+  let paintNodeShapes = [];
   let theme = "#1857a4";
   let ink = "#1b1f24";
   let transform = null;
@@ -419,10 +420,72 @@
     return !!lineRectTs(x1, y1, x2, y2, b, pad);
   }
 
-  function clippedLinkPath(x1, y1, x2, y2, rects, pad) {
+  // Shapes of the visible node bodies (area/paper circles, keyword pills or dots),
+  // so links can be cut where they pass behind a node and nodes always sit on top.
+  function worldNodeShapes(coord, hi) {
+    const shapes = [];
+    for (const n of nodes) {
+      if (!isAlive(n)) continue;
+      const pos = coord(n);
+      const x = pos.x;
+      const y = pos.y;
+      const sc = pos.s || 1;
+      if (n.type === "keyword") {
+        const on = !hi || hi.has(n.id);
+        if (n.showLabel || on) {
+          const sz = keywordSize(n);
+          shapes.push({ kind: "rect", x1: x - (sz.w / 2) * sc, y1: y - (sz.h / 2) * sc, x2: x + (sz.w / 2) * sc, y2: y + (sz.h / 2) * sc });
+        } else {
+          shapes.push({ kind: "circle", x, y, r: 3.5 * sc });
+        }
+      } else {
+        shapes.push({ kind: "circle", x, y, r: n.r * sc });
+      }
+    }
+    return shapes;
+  }
+
+  function lineCircleTs(x1, y1, x2, y2, c, pad) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const fx = x1 - c.x;
+    const fy = y1 - c.y;
+    const r = c.r + (pad || 0);
+    const a = dx * dx + dy * dy;
+    if (a < 1e-12) return null;
+    const b = 2 * (fx * dx + fy * dy);
+    const cc = fx * fx + fy * fy - r * r;
+    const disc = b * b - 4 * a * cc;
+    if (disc <= 0) return null;
+    const sq = Math.sqrt(disc);
+    let t0 = (-b - sq) / (2 * a);
+    let t1 = (-b + sq) / (2 * a);
+    if (t1 <= 0 || t0 >= 1) return null;
+    t0 = Math.max(0, t0);
+    t1 = Math.min(1, t1);
+    if (t1 <= t0) return null;
+    return [t0, t1];
+  }
+
+  function pointInNodeShape(x, y, shapes) {
+    for (const sh of shapes) {
+      if (sh.kind === "circle") {
+        if ((x - sh.x) ** 2 + (y - sh.y) ** 2 <= (sh.r + 1) ** 2) return true;
+      } else if (x >= sh.x1 - 1 && x <= sh.x2 + 1 && y >= sh.y1 - 1 && y <= sh.y2 + 1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function clippedLinkPath(x1, y1, x2, y2, rects, pad, shapes) {
     const hits = [];
     for (const r of rects) {
       const ts = lineRectTs(x1, y1, x2, y2, r, pad);
+      if (ts) hits.push(ts);
+    }
+    for (const sh of shapes || []) {
+      const ts = sh.kind === "circle" ? lineCircleTs(x1, y1, x2, y2, sh, pad) : lineRectTs(x1, y1, x2, y2, sh, pad);
       if (ts) hits.push(ts);
     }
     if (!hits.length) return `M${x1},${y1}L${x2},${y2}`;
@@ -448,6 +511,7 @@
       const q = pt(1);
       path += `M${p[0]},${p[1]}L${q[0]},${q[1]}`;
     }
+    if (!path && (shapes || []).length) return "";
     return path || `M${x1},${y1}L${x2},${y2}`;
   }
 
@@ -1440,6 +1504,8 @@
 
     const dashIn = reduced ? 1 : Math.max(0, Math.min(1, (u - 0.42) / 0.58));
     const paintLabelRects = worldLabelRects((n) => visualPos(n, now));
+    const nodeShapes = worldNodeShapes((n) => visualPos(n, now), hi);
+    paintNodeShapes = nodeShapes;
 
     gLinks.selectAll("path.link").each(function (d) {
       const [a, b] = endpoints(d);
@@ -1448,7 +1514,10 @@
       const straight = `M${pa.x},${pa.y}L${pb.x},${pb.y}`;
       const el = window.d3.select(this);
       const len = Math.hypot(pb.x - pa.x, pb.y - pa.y);
-      const path = dashIn < 1 ? straight : clippedLinkPath(pa.x, pa.y, pb.x, pb.y, paintLabelRects, 2);
+      const path =
+        dashIn < 1
+          ? clippedLinkPath(pa.x, pa.y, pb.x, pb.y, [], 1.5, nodeShapes)
+          : clippedLinkPath(pa.x, pa.y, pb.x, pb.y, paintLabelRects, 2, nodeShapes);
       const on = linkHighlighted(d, hi);
       const isPath = pathLinkSet.has(d.id);
       let stroke = theme;
@@ -1565,6 +1634,7 @@
       const e = 1 - Math.pow(1 - p.t, 2);
       const x = pa.x + (pb.x - pa.x) * e;
       const y = pa.y + (pb.y - pa.y) * e;
+      if (pointInNodeShape(x, y, paintNodeShapes)) return true;
       ctx.beginPath();
       ctx.fillStyle = theme;
       ctx.globalAlpha = Math.min(0.9, p.life) * 0.85;

@@ -674,3 +674,213 @@ progress::-moz-progress-bar {
 .publications li:not(:has(*)) {
   display: none;
 }
+
+// ---------- Job-hunting cat beside the homepage title ----------
+// The name and the subtitle sit in a left column; the cat (with its ID badge)
+// stands to their right, about as tall as the two lines together.
+.post-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+
+  .post-title {
+    margin: 0;
+  }
+}
+
+.post-title-text {
+  // can shrink so the subtitle wraps, but never below the width of the name
+  flex: 0 1 auto;
+  min-width: min-content;
+
+  // keep the name on one line; only the speech bubble wraps
+  .post-title {
+    white-space: nowrap;
+  }
+}
+
+.job-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.1rem 0.3rem;
+  margin: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--global-text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+  }
+
+  &__img {
+    flex: none;
+    display: block;
+    width: auto;
+    height: 88px;
+    aspect-ratio: 280 / 635;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 32, 0.12), 0 4px 14px rgba(16, 24, 32, 0.14);
+    transform-origin: 50% 90%;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover &__img {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+
+  &:active &__img {
+    transform: scale(0.95);
+  }
+
+  &__bubble {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 16px;
+    background: var(--global-card-bg-color);
+    box-shadow: var(--global-card-shadow);
+    color: var(--global-text-color);
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transform-origin: 0% 50%;
+
+    // little tail pointing at the cat
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -6px;
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      border-left: 1px solid var(--global-divider-color);
+      border-bottom: 1px solid var(--global-divider-color);
+      background: var(--global-card-bg-color);
+      transform: rotate(45deg);
+    }
+  }
+
+  &__text {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  &__tok {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+    animation: job-cat-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  &__bubble.is-popping {
+    animation: job-cat-bubble 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &__img.is-wiggle {
+    animation: job-cat-wiggle 0.55s ease;
+  }
+}
+
+@keyframes job-cat-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes job-cat-bubble {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes job-cat-wiggle {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  20% {
+    transform: translateY(-8px) rotate(-8deg);
+  }
+  45% {
+    transform: translateY(0) rotate(6deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post-title-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .post-title-text .post-title {
+    font-size: 2.15rem;
+  }
+
+  .job-cat {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0.5rem;
+    padding: 0;
+
+    &__img {
+      height: 72px;
+      border-radius: 10px;
+    }
+
+    &__bubble {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-cat__tok,
+  .job-cat__bubble.is-popping,
+  .job-cat__img.is-wiggle {
+    animation: none;
+    opacity: 1;
+  }
+
+  .job-cat__img {
+    transition: none;
+  }
+}

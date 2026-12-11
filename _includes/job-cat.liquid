@@ -1,0 +1,22 @@
+{% comment %}
+  Little job-hunting cat that sits beside the page title. Clicking it cycles
+  through short messages that pop in word by word (see assets/js/job-cat.js).
+  The first message is rendered server-side so it also shows without JavaScript.
+{% endcomment %}
+<button
+  type="button"
+  class="job-cat"
+  id="job-cat"
+  aria-label="Cat says: Hello! I need a job. Click for another message."
+  title="Click the cat"
+>
+  <img
+    class="job-cat__img"
+    src="{{ '/assets/img/job_cat.png' | relative_url }}"
+    width="280"
+    height="635"
+    alt=""
+    decoding="async"
+  >
+  <span class="job-cat__bubble"><span class="job-cat__text" aria-hidden="true">Hello! I need a job</span></span>
+</button>

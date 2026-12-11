@@ -3,6 +3,7 @@ layout: default
 ---
 <div class="post">
   <header class="post-header">
+    {% if page.job_cat %}<div class="post-title-row"><div class="post-title-text">{% endif %}
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
@@ -12,6 +13,11 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if page.job_cat %}
+      </div>
+      {% include job-cat.liquid %}
+    </div>
+    {% endif %}
   </header>
 
   <article>
