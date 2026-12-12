@@ -3,13 +3,24 @@
 (function () {
   var QUOTES = [
     "Hello! I need a job",
-    "Welcome! Come see the cat",
+    "Hi! Thanks for visiting the cat 🐱",
     "Hire my human pls 🥺",
     "Badge on, ready for work!",
     "Will code for treats 🐟",
     "Pet the cat for paper luck ✨",
     "Open to internships & full-time!",
     "Working hard (and napping harder)",
+    "My GPU is warm, come sit",
+    "Zero bugs, only purrs",
+    "Reviewer 2 couldn't resist me",
+    "Powered by coffee & catnip ☕",
+    "Training loss down, mood up 📈",
+    "Click again, I dare you",
+    "Yes, the lanyard is real",
+    "Good vibes & clean gradients ✨",
+    "Seeking snacks & a great team",
+    "You've petted me a lot today",
+    "Okay, back to job hunting!",
   ];
   var WORD_STEP = 75; // ms between English words
   var CHAR_STEP = 55; // ms between Chinese characters
