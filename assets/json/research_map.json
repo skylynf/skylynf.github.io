@@ -453,6 +453,31 @@
       "areas": [
         "area-bioinfo"
       ]
+    },
+    {
+      "id": "singh2026antigen",
+      "short": "TCR-T1D",
+      "title": "AI-guided antigen discovery from human tissue-derived T cell receptors of unknown specificity",
+      "year": 2026,
+      "month": 12,
+      "venue": null,
+      "pubtype": "preprint",
+      "impact_factor": null,
+      "badge": null,
+      "preview": "/assets/img/publication_preview/t1d_antigen.png",
+      "links": {
+        "paper": "https://www.biorxiv.org/content/10.64898/2026.12.11.773153v1",
+        "code": null,
+        "project": null
+      },
+      "summary": "Applying TRIM to tissue-derived CD8 TCRs of unknown specificity to recover known islet epitopes and candidate human–microbial molecular mimics in type 1 diabetes.",
+      "keywords": [
+        "kw-immuno",
+        "kw-generative"
+      ],
+      "areas": [
+        "area-bioinfo"
+      ]
     }
   ],
   "edges": {
@@ -596,6 +621,14 @@
       {
         "source": "yang2026trim",
         "target": "kw-generative"
+      },
+      {
+        "source": "singh2026antigen",
+        "target": "kw-immuno"
+      },
+      {
+        "source": "singh2026antigen",
+        "target": "kw-generative"
       }
     ],
     "keyword_area": [
@@ -719,6 +752,10 @@
       },
       {
         "source": "yang2026trim",
+        "target": "area-bioinfo"
+      },
+      {
+        "source": "singh2026antigen",
         "target": "area-bioinfo"
       }
     ],
@@ -1379,6 +1416,114 @@
         "strength": 0,
         "shared": [
           "Essentially nothing in common: TCR-conditioned peptide generation for antigen discovery versus multi-agent document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2024tensorized",
+        "target": "singh2026antigen",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: GPU ant-colony optimization for TSP versus AI-guided antigen discovery from tissue-derived TCRs."
+        ]
+      },
+      {
+        "source": "hong2025biteeeg",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both learn representations on biomedical data, but the modality and task differ sharply (cross-paradigm EEG classification versus TCR-guided antigen discovery in type 1 diabetes)."
+        ]
+      },
+      {
+        "source": "yang2026gaussmedact",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both are biomedical machine-learning systems with task-specific model design, but the tasks are far apart: medical action evaluation versus antigen discovery from tissue-derived TCRs."
+        ]
+      },
+      {
+        "source": "yang2025disrupting",
+        "target": "singh2026antigen",
+        "strength": 3,
+        "shared": [
+          "Both study TCR–peptide specificity from sequence and come from the same TCR research line: TCRoss predicts TCR–peptide binding discriminatively, while this work uses the generative TRIM model to propose candidate antigens for tissue-derived TCRs of unknown specificity.",
+          "Both target antigen discovery for immunology, with this work moving from scoring predefined TCR–peptide pairs to exploring self, microbial, and noncanonical antigen candidates without a predefined antigen library.",
+          "Both work with biological sequence data, but the validation differs (wet-lab cellular checks versus recovery of established islet epitopes and structural modeling)."
+        ]
+      },
+      {
+        "source": "qu2026h7virus",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both sit in computational biology around immune recognition and host–pathogen biology (TCR-guided antigen discovery, including human–microbial molecular mimics, versus host-mediated spread of influenza), but the method families differ (generative sequence models versus phylodynamics)."
+        ]
+      },
+      {
+        "source": "yang2026evaluating",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both use large pretrained sequence models in a biomedical setting (a protein language model backbone within TRIM versus multi-agent LLMs), but one proposes antigen candidates for tissue TCRs and the other trains clinical interviews."
+        ]
+      },
+      {
+        "source": "li2026actus",
+        "target": "singh2026antigen",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-guided antigen discovery in type 1 diabetes versus action uncertainty in a frozen world model."
+        ]
+      },
+      {
+        "source": "yang2026isthmus",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both are generative modeling papers, but one generates peptide candidates conditioned on tissue-derived T-cell receptors and the other restores uncertainty and stability in one-step flow maps for imaging."
+        ]
+      },
+      {
+        "source": "yu2026d2mamba",
+        "target": "singh2026antigen",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-guided antigen discovery in type 1 diabetes versus retinal lesion segmentation."
+        ]
+      },
+      {
+        "source": "yang2026hallucination",
+        "target": "singh2026antigen",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-guided antigen discovery in type 1 diabetes versus hallucination-aware learning in medical education."
+        ]
+      },
+      {
+        "source": "yang2026echope",
+        "target": "singh2026antigen",
+        "strength": 1,
+        "shared": [
+          "Both are biomedical machine-learning systems that adapt pretrained representations (a pretrained protein language model within TRIM versus an echocardiographic foundation model), but the modality and task differ sharply."
+        ]
+      },
+      {
+        "source": "li2027meddox",
+        "target": "singh2026antigen",
+        "strength": 0,
+        "shared": [
+          "Essentially nothing in common: TCR-guided antigen discovery in type 1 diabetes versus multi-agent document-grounded clinical reasoning."
+        ]
+      },
+      {
+        "source": "yang2026trim",
+        "target": "singh2026antigen",
+        "strength": 3,
+        "shared": [
+          "This work applies TRIM, the TCR-conditioned generative model introduced in the TRIM paper, to full paired TCRβ sequences of expanded CD8 clonotypes from pancreatic-draining lymph nodes.",
+          "Both generate candidate peptide ligands conditioned on a TCR and then trace them to antigen sources, with this work extending the approach to human tissue-derived receptors of unknown specificity.",
+          "Both pursue antigen discovery for immunology: TRIM validates generated NY-ESO-1 agonists in cells, while this work recovers established islet epitopes and proposes human–microbial molecular mimics."
         ]
       }
     ]

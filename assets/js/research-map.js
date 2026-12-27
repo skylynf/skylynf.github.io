@@ -546,6 +546,18 @@
     return rects;
   }
 
+
+  function placeAntigenPaper() {
+    const paper = nodeById.get("singh2026antigen");
+    const trim = nodeById.get("yang2026trim");
+    if (!paper || !trim || !width || !height) return;
+    const compact = width < 720;
+    // Sit in the open space to the right of TRIM, at about the same height.
+    paper.x = trim.x + (compact ? width * 0.28 : width * 0.22);
+    paper.y = trim.y + (compact ? height * 0.02 : 0);
+    clampToStage(paper, (paper.r || 22) + 18);
+  }
+
   function computeLayout() {
     if (!width || !height || !nodes.length) return;
     const hx = width / 2 - 88;
@@ -806,6 +818,8 @@
       else k.showLabel = true;
     });
 
+    placeAntigenPaper();
+
     nodes.forEach((n) => {
       n.homeX = n.x;
       n.homeY = n.y;
@@ -1061,6 +1075,14 @@
     const d3 = window.d3;
     computeLayout();
     applyStoredLayout();
+    if (!nodeById.get("singh2026antigen") || !nodeById.get("singh2026antigen").userPlaced) {
+      placeAntigenPaper();
+      const paper = nodeById.get("singh2026antigen");
+      if (paper) {
+        paper.homeX = paper.x;
+        paper.homeY = paper.y;
+      }
+    }
     sim = d3
       .forceSimulation(nodes)
       .force("home", homeForce)
